@@ -25,6 +25,13 @@
     equal(solver.hardModeValid("alley", one), false, "hard mode moves yellow letters elsewhere");
     equal(solver.hardModeValid("lpqae", one), false, "hard mode keeps green letters in place");
     equal(solver.hardModeValid("apple", [...one, c("ample", "apple")]), true, "repeated clues do not double-count known letters");
+    const stare = { guess: "stare", code: solver.encodeColors([2, 1, 0, 0, 0]) };
+    const split = { guess: "split", code: solver.encodeColors([2, 0, 0, 0, 2]) };
+    equal(solver.hardModeValid("stint", [stare, split]), true, "extra copy may occupy a yellow position when another copy satisfies the clue");
+    equal(solver.hardModeValid("stink", [stare]), false, "a lone yellow letter must still move");
+    const twoLetters = { guess: "treat", code: solver.encodeColors([1, 0, 0, 0, 2]) };
+    equal(solver.hardModeValid("tryst", [twoLetters]), false, "two copies at yellow and green positions do not move the yellow clue");
+    equal(solver.hardModeValid("twitt", [twoLetters]), true, "an additional copy satisfies the moved yellow clue");
     equal(solver.inferColors("crane", ["crane", "crate"]), [2, 2, 2, null, 2], "infer only colors shared by every candidate");
     equal(solver.inferColors("cr", ["crane"]), [null, null, null, null, null], "partial guesses do not infer feedback");
     (async () => {

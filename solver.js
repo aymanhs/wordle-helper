@@ -59,8 +59,13 @@
                     if (letters[i] !== previousLetters[i]) return false;
                     rowRequired[previousLetters[i]]++;
                 } else if (colors[i] === 1) {
-                    if (letters[i] === previousLetters[i]) return false;
                     rowRequired[previousLetters[i]]++;
+                }
+            }
+            for (let i = 0; i < 5; i++) {
+                const letter = previousLetters[i];
+                if (colors[i] === 1 && letters[i] === letter && counts[letter] - 1 < rowRequired[letter]) {
+                    return false;
                 }
             }
             for (let i = 0; i < 26; i++) required[i] = Math.max(required[i], rowRequired[i]);

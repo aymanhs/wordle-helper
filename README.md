@@ -9,7 +9,9 @@ the identical color pattern, so repeated letters and gray duplicates are handled
 exactly. Colors shared by every remaining answer are deduced automatically;
 uncertain tiles remain unmarked until you enter their feedback. Guesses follow
 hard mode: greens stay in place and yellow letters must move elsewhere. Tap any
-tile to change its color, including in earlier rows. "Remove last row" undoes a
+tile to change its color, including in earlier rows. Extra copies may still
+occupy an earlier yellow position when enough other copies satisfy the clues.
+"Remove last row" undoes a
 guess; "Reset" clears everything.
 
 Suggestions include possible answers and exploratory words from the bundled
